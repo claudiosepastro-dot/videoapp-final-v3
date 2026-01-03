@@ -1,0 +1,29 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Workaround for plugins expecting these properties to be available on rootProject
+ext {
+    flutter = [
+        compileSdkVersion: 35,
+        minSdkVersion: 23,
+        targetSdkVersion: 35,
+        versionCode: 1,
+        versionName: '1.0.0'
+    ]
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
